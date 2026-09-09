@@ -90,7 +90,7 @@ def get_spotprices_legacy(start, priceArea, end=None):
     if end:
         params['end'] = end.isoformat()
 
-    response = requests.get('https://api.energidataservice.dk/dataset/elspotprices', params=params, verify="energidataservice.pem")
+    response = requests.get('https://api.energidataservice.dk/dataset/elspotprices', params=params)
     response.raise_for_status()
     return response.json()
 
@@ -116,7 +116,7 @@ def get_dayahead_prices(start: datetime, priceArea: str, end: Optional[datetime]
     if end:
         params['end'] = end.isoformat()
 
-    response = requests.get('https://api.energidataservice.dk/dataset/DayAheadPrices', params=params, verify="energidataservice.pem")
+    response = requests.get('https://api.energidataservice.dk/dataset/DayAheadPrices', params=params)
     response.raise_for_status()
 
     #Compensate for missing prices in DKK, if we have prices in EUR, since that is sometimes a failure mode of energidataservice
@@ -200,7 +200,7 @@ def get_co2emissions(start: datetime, priceArea: str, end: Optional[datetime] = 
     if end:
         params['end'] = end.isoformat()
 
-    response = requests.get('https://api.energidataservice.dk/dataset/CO2EmisProg', params=params, verify="energidataservice.pem")
+    response = requests.get('https://api.energidataservice.dk/dataset/CO2EmisProg', params=params)
     response.raise_for_status()
     return response.json()
 
@@ -283,7 +283,7 @@ def get_tariffs(gln_Number, chargeTypeCode):
         #"sort": "HourUTC asc",
         "limit": 0,
     }
-    response = requests.get('https://api.energidataservice.dk/dataset/DatahubPriceList', params=params, verify="energidataservice.pem")
+    response = requests.get('https://api.energidataservice.dk/dataset/DatahubPriceList', params=params)
     response.raise_for_status()
     return response.json()['records']
 
