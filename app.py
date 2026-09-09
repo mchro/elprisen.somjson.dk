@@ -68,7 +68,7 @@ def fallback_to_cache(func):
 app = Flask(__name__)
 
 # Configure Flask-Caching
-app.config['CACHE_TYPE'] = 'simple'
+app.config['CACHE_TYPE'] = 'SimpleCache'
 cache = Cache(app)
 
 # Configure Flask-Limiter
