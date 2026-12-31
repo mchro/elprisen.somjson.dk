@@ -367,7 +367,7 @@ def route_gridcompanies():
     return jsonify(gridCompanies)
 
 def elafgift(year):
-    if year == 2026:
+    if year in (2026, 2027):
         return 0.008
     elif year == 2025:
         return 0.720
@@ -375,13 +375,17 @@ def elafgift(year):
         return 0.761
 
 #https://energinet.dk/el/elmarkedet/tariffer/aktuelle-tariffer/
-#TODO: get these from the API, or update for 2026
+#TODO: get these from the API, or update for 2028
 def energinet_nettarif(year):
+    if year == 2027:
+        return 0.056
     if year == 2026:
         return 0.043
     return 0.061
 
 def energinet_systemtarif(year):
+    if year == 2027:
+        return 0.049
     if year == 2026:
         return 0.072
     return 0.074

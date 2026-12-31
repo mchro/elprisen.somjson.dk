@@ -226,6 +226,11 @@ class TestApp(unittest.TestCase):
         self.assertEqual(hour1['NetselskabTarif'], 0.0867)
         self.assertEqual(hour1['Total'], 1.8302512499999999)
 
+    def test_rates_2027(self):
+        self.assertEqual(app.elafgift(2027), 0.008)
+        self.assertEqual(app.energinet_nettarif(2027), 0.056)
+        self.assertEqual(app.energinet_systemtarif(2027), 0.049)
+
     def test_mainroute_noparams(self):
         response = self.app.get('/elpris')
 
